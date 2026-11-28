@@ -529,21 +529,24 @@
         .dl-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 8px;
+            gap: 10px;
             margin-bottom: 16px;
         }
 
         .dl-card {
             position: relative;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 11px 7px;
-            min-height: 42px;
-            border-radius: 12px;
-            background: linear-gradient(120deg, rgba(126, 6, 6, .62), rgba(44, 2, 2, .62));
-            border: 1px solid rgba(255, 215, 0, .34);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, .38), inset 0 0 20px rgba(255, 90, 60, .08);
+            text-align: center;
+            gap: 6px;
+            min-height: 104px;
+            padding: 16px 12px;
+            border-radius: 16px;
+            background: radial-gradient(120% 100% at 50% 0%, rgba(160, 12, 12, .55), rgba(44, 2, 2, .6));
+            border: 1px solid rgba(255, 215, 0, .36);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, .4), inset 0 0 24px rgba(255, 90, 60, .1);
             text-decoration: none;
             overflow: hidden;
             transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
@@ -579,13 +582,25 @@
             }
         }
 
-        .dl-label {
-            font-size: 10.5px;
-            font-weight: 700;
+        .dl-name {
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1.2;
             color: #fff;
-            white-space: nowrap;
-            letter-spacing: 0;
+            letter-spacing: .02em;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, .55), 0 0 18px rgba(255, 90, 90, .35);
+        }
+
+        .dl-sub {
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.4;
+            color: #ffd66e;
             text-shadow: 0 1px 8px rgba(0, 0, 0, .45);
+        }
+
+        .dl-sub .nb {
+            white-space: nowrap;
         }
 
         /* =========================================================
@@ -905,22 +920,26 @@
             </div>
         </div>
 
-        <!-- 下载入口：整条横贯的单行按钮（沿用原按钮文案） -->
+        <!-- 下载入口：大按钮（无图标、无序号，文字为主） -->
         <div class="dl-grid">
             <a href="https://www.bv85.cc/tzmjxz.html" class="dl-card" target="_blank" rel="noopener">
-                <span class="dl-label">名爵MJ|&lt;安卓安装&gt;</span>
+                <span class="dl-name">名爵MJ</span>
+                <span class="dl-sub">安卓安装</span>
             </a>
 
             <a href="https://bv85.cc/tzbvxz.html" class="dl-card" target="_blank" rel="noopener">
-                <span class="dl-label">GT138|（原BV•新盛）&lt;安卓安装&gt;</span>
+                <span class="dl-name">GT138</span>
+                <span class="dl-sub"><span class="nb">原BV·新盛</span> <span class="nb">· 安卓安装</span></span>
             </a>
 
             <a href="https://www.bv02.cc/mjpg1xz.html" class="dl-card" target="_blank" rel="noopener">
-                <span class="dl-label">名爵MJ|&lt;苹果安装&gt;</span>
+                <span class="dl-name">名爵MJ</span>
+                <span class="dl-sub">苹果安装</span>
             </a>
 
             <a href="https://bv02.cc/bvpg1xz.html" class="dl-card" target="_blank" rel="noopener">
-                <span class="dl-label">GT138|（原BV•新盛）&lt;苹果安装&gt;</span>
+                <span class="dl-name">GT138</span>
+                <span class="dl-sub"><span class="nb">原BV·新盛</span> <span class="nb">· 苹果安装</span></span>
             </a>
         </div>
     </div>
@@ -1009,8 +1028,16 @@
             var total = glyphs.length || 1;
 
             /* 每个字、每个数字各飞各的：方位均分一圈 + 抖动，落位时间逐个错开 */
+            var slots = [];
+            for (var s = 0; s < total; s++) slots.push(s);
+            for (var t = total - 1; t > 0; t--) {
+                var r = Math.floor(Math.random() * (t + 1));
+                var tmp = slots[t];
+                slots[t] = slots[r];
+                slots[r] = tmp;
+            }
             for (var i = 0; i < total; i++) {
-                var a = base + (Math.PI * 2 / total) * i + (Math.random() - 0.5) * 0.5;
+                var a = base + (Math.PI * 2 / total) * slots[i] + (Math.random() - 0.5) * 0.35;
                 var d = dist * (0.55 + Math.random() * 0.5);
                 var el = glyphs[i];
                 el.style.setProperty('--sx', Math.round(Math.cos(a) * d) + 'px');
@@ -1026,31 +1053,6 @@
                 intro.addEventListener('click', finish);
                 intro.addEventListener('touchstart', finish, { passive: true });
             }, 500);
-        })();
-    </script>
-    <script>
-        /* 四个按钮统一字号：按最长的那条算，保证单行、不换行、不截断 */
-        (function () {
-            var labels = Array.prototype.slice.call(document.querySelectorAll('.dl-card .dl-label'));
-            if (!labels.length) return;
-
-            function fit() {
-                var sizes = [];
-                labels.forEach(function (el) { el.style.fontSize = '100px'; });
-                labels.forEach(function (el) {
-                    var box = el.parentNode.clientWidth - 14;
-                    var need = el.scrollWidth;
-                    if (need > 0 && box > 0) sizes.push(100 * box / need);
-                });
-                if (!sizes.length) return;
-                var size = Math.round(Math.min.apply(null, sizes) * 2) / 2;
-                size = Math.max(8, Math.min(size, 12));
-                labels.forEach(function (el) { el.style.fontSize = size + 'px'; });
-            }
-
-            fit();
-            window.addEventListener('resize', fit);
-            window.addEventListener('orientationchange', fit);
         })();
     </script>
 </body>
