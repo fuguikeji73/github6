@@ -522,9 +522,309 @@
             0% { opacity: 0.2; }
             100% { opacity: 1; }
         }
+
+        /* =========================================================
+           下载入口卡片（与简约同款结构，红金配色适配本页）
+           ========================================================= */
+        .dl-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .dl-card {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 11px 7px;
+            min-height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(120deg, rgba(126, 6, 6, .62), rgba(44, 2, 2, .62));
+            border: 1px solid rgba(255, 215, 0, .34);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .38), inset 0 0 20px rgba(255, 90, 60, .08);
+            text-decoration: none;
+            overflow: hidden;
+            transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+        }
+
+        .dl-card::after {
+            content: '';
+            position: absolute;
+            top: -10%;
+            bottom: -10%;
+            left: -60%;
+            width: 44%;
+            background: linear-gradient(100deg, transparent, rgba(255, 235, 200, .18), transparent);
+            transform: skewX(-18deg);
+            opacity: 0;
+            transition: left .7s ease, opacity .3s ease;
+        }
+
+        .dl-card:active {
+            transform: scale(.97);
+        }
+
+        @media (hover: hover) {
+            .dl-card:hover {
+                transform: translateY(-3px);
+                border-color: rgba(255, 215, 0, .7);
+                box-shadow: 0 16px 28px rgba(0, 0, 0, .45), 0 0 22px rgba(255, 70, 50, .35);
+            }
+
+            .dl-card:hover::after {
+                left: 130%;
+                opacity: 1;
+            }
+        }
+
+        .dl-label {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #fff;
+            white-space: nowrap;
+            letter-spacing: 0;
+            text-shadow: 0 1px 8px rgba(0, 0, 0, .45);
+        }
+
+        /* =========================================================
+           黑红开场动画
+           ========================================================= */
+        html.intro-lock body {
+            overflow: hidden;
+        }
+
+        .intro {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            contain: paint;
+            background:
+                radial-gradient(58% 50% at 50% 48%, #1a0708 0%, #080405 70%),
+                #080405;
+            transition: opacity .5s ease, visibility .5s;
+        }
+
+        .intro.done {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .intro-glow {
+            position: absolute;
+            width: 54vw;
+            height: 54vw;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 60, 72, .32), transparent 66%);
+            filter: blur(16px);
+            opacity: 0;
+            animation: introGlow 2.6s ease-out forwards;
+        }
+
+        .intro-ring {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 90, 99, 0) 50%, rgba(255, 90, 99, .78) 61%, rgba(255, 90, 99, 0) 72%);
+            opacity: 0;
+            animation: introRing .95s cubic-bezier(.2, .7, .2, 1) 1.4s forwards;
+        }
+
+        .intro-title {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            filter: drop-shadow(0 0 28px rgba(255, 60, 72, .35));
+            animation: introZoom 2.6s cubic-bezier(.3, .7, .2, 1) forwards;
+        }
+
+        .intro-line {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 0;
+            white-space: nowrap;
+            font-size: clamp(36px, 15vw, 76px);
+        }
+
+        .intro-line-3 {
+            font-size: 1em;
+            gap: .5em;
+        }
+
+        .intro-glyph {
+            display: inline-block;
+            opacity: 0;
+            font-size: 1em;
+            line-height: 1;
+            font-weight: 800;
+            background: linear-gradient(180deg, #fff0ea 0%, #ff7d84 36%, #d2121f 70%, #ffb3b7 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            will-change: transform, opacity;
+            animation: introIn var(--dur, 600ms) cubic-bezier(.22, .68, .3, 1) var(--sd, 0ms) forwards;
+        }
+
+        .intro-num {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .intro-sub {
+            font-size: clamp(15px, 4.4vw, 21px);
+            font-weight: 500;
+            text-shadow: 0 0 20px rgba(255, 60, 72, .55);
+        }
+
+        @keyframes introIn {
+            from {
+                opacity: 0;
+                transform: translate3d(var(--sx, 0px), var(--sy, 0px), 0) rotate(var(--sr, 0deg)) scale(.86);
+            }
+
+            58% {
+                opacity: 1;
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        @keyframes introNum {
+            from {
+                opacity: 0;
+                transform: translateY(10px) scale(.86);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        @keyframes introSub {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+                letter-spacing: .9em;
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+                letter-spacing: .52em;
+            }
+        }
+
+        @keyframes introZoom {
+            0% {
+                transform: scale(.9);
+            }
+
+            24% {
+                transform: scale(.93);
+            }
+
+            44% {
+                transform: scale(1.05);
+            }
+
+            52% {
+                transform: scale(1);
+            }
+
+            75% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(2.7);
+                opacity: 0;
+            }
+        }
+
+        @keyframes introGlow {
+
+            0%,
+            30% {
+                opacity: 0;
+                transform: scale(.75);
+            }
+
+            48% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(1.6);
+            }
+        }
+
+        @keyframes introRing {
+            0% {
+                opacity: 0;
+                transform: scale(.5);
+            }
+
+            22% {
+                opacity: .9;
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(3.4);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .intro-glow,
+            .intro-ring,
+            .intro-title,
+            .intro-char,
+            .intro-num,
+            .intro-sub {
+                animation: none !important;
+            }
+        }
     </style>
+    <script>
+        /* 开场期间锁滚动；系统开启「减弱动态效果」时直接不出开场 */
+        (function () {
+            try {
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    window.__noIntro = true;
+                } else {
+                    document.documentElement.classList.add('intro-lock');
+                }
+            } catch (e) { }
+        })();
+    </script>
 </head>
 <body>
+    <!-- ===== 黑红开场：喜相逢（273·293） / 专用安装 ===== -->
+    <div class="intro" id="intro" aria-hidden="true">
+        <span class="intro-glow"></span>
+        <span class="intro-ring"></span>
+        <div class="intro-title">
+            <div class="intro-line intro-line-1"><span class="intro-glyph">喜</span><span class="intro-glyph">相</span><span class="intro-glyph">逢</span></div>
+            <div class="intro-line intro-line-2"><span class="intro-glyph intro-num">2</span><span class="intro-glyph intro-num">7</span><span class="intro-glyph intro-num">3</span><span class="intro-glyph intro-num">·</span><span class="intro-glyph intro-num">2</span><span class="intro-glyph intro-num">9</span><span class="intro-glyph intro-num">3</span></div>
+            <div class="intro-line intro-line-3"><span class="intro-glyph intro-sub">专</span><span class="intro-glyph intro-sub">用</span><span class="intro-glyph intro-sub">安</span><span class="intro-glyph intro-sub">装</span></div>
+        </div>
+    </div>
+
     <!-- 中国风背景元素 -->
     <div class="glow-container">
         <div class="glow glow-1"></div>
@@ -605,18 +905,23 @@
             </div>
         </div>
 
-        <!-- 第一排：3个按钮 -->
-        <div class="button-row">
-            <a href="https://www.bv85.cc/tzmjxz.html" class="btn-normal" target="_blank">名爵MJ|<安卓安装></a>
-            <a href="https://www.baidu.com" class="btn-service" target="_blank"></a>
-            <a href="https://bv85.cc/tzbvxz.html" class="btn-normal" target="_blank">GT138|（原BV•新盛）<安卓安装> </a>
-        </div>
+        <!-- 下载入口：整条横贯的单行按钮（沿用原按钮文案） -->
+        <div class="dl-grid">
+            <a href="https://www.bv85.cc/tzmjxz.html" class="dl-card" target="_blank" rel="noopener">
+                <span class="dl-label">名爵MJ|&lt;安卓安装&gt;</span>
+            </a>
 
-        <!-- 第二排：3个按钮 -->
-        <div class="button-row">
-            <a href="https://www.bv02.cc/mjpg1xz.html" class="btn-normal" target="_blank">名爵MJ|<苹果安装></a>
-            <a href="https://www.bv02.cc/mjpg1xz.html" class="btn-service" target="_blank"></a>
-            <a href="https://bv02.cc/bvpg1xz.html" class="btn-normal" target="_blank">GT138|（原BV•新盛）<苹果安装> </a>
+            <a href="https://bv85.cc/tzbvxz.html" class="dl-card" target="_blank" rel="noopener">
+                <span class="dl-label">GT138|（原BV•新盛）&lt;安卓安装&gt;</span>
+            </a>
+
+            <a href="https://www.bv02.cc/mjpg1xz.html" class="dl-card" target="_blank" rel="noopener">
+                <span class="dl-label">名爵MJ|&lt;苹果安装&gt;</span>
+            </a>
+
+            <a href="https://bv02.cc/bvpg1xz.html" class="dl-card" target="_blank" rel="noopener">
+                <span class="dl-label">GT138|（原BV•新盛）&lt;苹果安装&gt;</span>
+            </a>
         </div>
     </div>
 
@@ -654,6 +959,99 @@
         swiperWrap.addEventListener('mouseleave', () => {
             timer = setInterval(autoSwiper, 3000);
         })
+    </script>
+
+    <script>
+        /* 开场动画：三个字从随机方位、按不同时间落到中间 */
+        (function () {
+            var intro = document.getElementById('intro');
+            var finished = false;
+
+            function finish() {
+                if (finished) return;
+                finished = true;
+                intro.classList.add('done');
+                document.documentElement.classList.remove('intro-lock');
+            }
+
+            if (window.__noIntro) {
+                intro.style.display = 'none';
+                document.documentElement.classList.remove('intro-lock');
+                return;
+            }
+
+            var w = window.innerWidth || 390;
+            var h = window.innerHeight || 844;
+
+            /* 前两行同字号：按两行里较宽的那行算，保证各自单行放得下 */
+            var fitLines = [
+                document.querySelector('.intro-line-1'),
+                document.querySelector('.intro-line-2')
+            ];
+            function fitIntroLine() {
+                var avail = Math.min(window.innerWidth, 520) - 40;
+                var wide = 0;
+                fitLines.forEach(function (l) { if (l) l.style.fontSize = '100px'; });
+                fitLines.forEach(function (l) {
+                    if (l && l.scrollWidth > wide) wide = l.scrollWidth;
+                });
+                if (!wide) return;
+                var size = Math.floor(100 * avail / wide) - 1;
+                size = Math.max(28, Math.min(size, 76));
+                fitLines.forEach(function (l) { if (l) l.style.fontSize = size + 'px'; });
+            }
+            fitIntroLine();
+            window.addEventListener('resize', fitIntroLine);
+
+            var dist = Math.min(w, h) * (0.5 + Math.random() * 0.26);
+            var base = Math.random() * Math.PI * 2;
+            var glyphs = document.querySelectorAll('.intro-glyph');
+            var total = glyphs.length || 1;
+
+            /* 每个字、每个数字各飞各的：方位均分一圈 + 抖动，落位时间逐个错开 */
+            for (var i = 0; i < total; i++) {
+                var a = base + (Math.PI * 2 / total) * i + (Math.random() - 0.5) * 0.5;
+                var d = dist * (0.55 + Math.random() * 0.5);
+                var el = glyphs[i];
+                el.style.setProperty('--sx', Math.round(Math.cos(a) * d) + 'px');
+                el.style.setProperty('--sy', Math.round(Math.sin(a) * d * 0.72) + 'px');
+                el.style.setProperty('--sr', Math.round(Math.random() * 34 - 17) + 'deg');
+                el.style.setProperty('--sd', Math.round(40 + i * 55 + Math.random() * 40) + 'ms');
+                el.style.setProperty('--dur', Math.round(520 + Math.random() * 140) + 'ms');
+            }
+
+            setTimeout(finish, 2600);
+            setTimeout(finish, 5200);
+            setTimeout(function () {
+                intro.addEventListener('click', finish);
+                intro.addEventListener('touchstart', finish, { passive: true });
+            }, 500);
+        })();
+    </script>
+    <script>
+        /* 四个按钮统一字号：按最长的那条算，保证单行、不换行、不截断 */
+        (function () {
+            var labels = Array.prototype.slice.call(document.querySelectorAll('.dl-card .dl-label'));
+            if (!labels.length) return;
+
+            function fit() {
+                var sizes = [];
+                labels.forEach(function (el) { el.style.fontSize = '100px'; });
+                labels.forEach(function (el) {
+                    var box = el.parentNode.clientWidth - 14;
+                    var need = el.scrollWidth;
+                    if (need > 0 && box > 0) sizes.push(100 * box / need);
+                });
+                if (!sizes.length) return;
+                var size = Math.round(Math.min.apply(null, sizes) * 2) / 2;
+                size = Math.max(8, Math.min(size, 12));
+                labels.forEach(function (el) { el.style.fontSize = size + 'px'; });
+            }
+
+            fit();
+            window.addEventListener('resize', fit);
+            window.addEventListener('orientationchange', fit);
+        })();
     </script>
 </body>
 </html>
