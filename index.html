@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -834,8 +834,8 @@
             margin-bottom: 14px;
             border-radius: 24px;
             overflow: hidden;
-            border: 2px solid rgba(255, 215, 0, .5);
-            background: #160a06;
+            border: 1px solid rgba(255, 215, 0, .55);
+            background: transparent;
             box-shadow: 0 8px 22px rgba(0, 0, 0, .45), 0 0 18px rgba(255, 90, 60, .25);
         }
 
@@ -856,17 +856,17 @@
         .xs-avatar::after {
             content: '';
             position: absolute;
-            inset: 6px;
-            border-radius: 18px;
-            background: #160a06;
+            inset: 2px;
+            border-radius: 22px;
+            background: transparent;
         }
 
         .xs-avatar img {
             position: absolute;
-            inset: 8px;
-            width: calc(100% - 16px);
-            height: calc(100% - 16px);
-            border-radius: 16px;
+            inset: 4px;
+            width: calc(100% - 8px);
+            height: calc(100% - 8px);
+            border-radius: 20px;
             object-fit: cover;
             z-index: 1;
         }
@@ -875,23 +875,35 @@
             to { transform: rotate(360deg); }
         }
 
+        /* 匾额：和下方下载按钮同一套底/描边 */
+        .xs-name-box {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 42px;
+            border-radius: 999px;
+            background: radial-gradient(120% 100% at 50% 0%, rgba(160, 12, 12, .55), rgba(44, 2, 2, .6));
+            border: 1px solid rgba(255, 215, 0, .36);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, .4), inset 0 0 24px rgba(255, 90, 60, .1);
+        }
+
         .xs-name {
             font-size: 26px;
             line-height: 1.2;
-            font-weight: 700;
+            font-weight: 800;
             letter-spacing: .14em;
             text-indent: .14em;
-            background: linear-gradient(100deg, #ffffff 0%, #fff8ec 26%, #ffe9b8 50%, #fff8ec 74%, #ffffff 100%);
+            margin: 0;
+            background: linear-gradient(100deg, #a67c2e 0%, #ffd977 20%, #fff6d0 38%, #ffe9a8 52%, #d4a017 72%, #fff3c4 100%);
             background-size: 250% 100%;
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            animation: xsShine 7s linear infinite;
-            -webkit-text-stroke: 1px rgba(96, 8, 8, .35);
+            animation: xsShine 6s linear infinite;
             filter:
-                drop-shadow(0 2px 0 rgba(110, 6, 6, .55))
-                drop-shadow(0 6px 14px rgba(60, 0, 0, .6))
-                drop-shadow(0 0 18px rgba(255, 220, 160, .45));
+                drop-shadow(0 2px 0 rgba(70, 6, 6, .5))
+                drop-shadow(0 6px 14px rgba(40, 0, 0, .6))
+                drop-shadow(0 0 20px rgba(255, 200, 90, .5));
         }
 
         @keyframes xsShine {
@@ -1010,7 +1022,7 @@
         <!-- 头像 + 名字 -->
         <header class="xs-hero">
             <div class="xs-avatar"><img src="icons/wucai.jpg" alt="喜相逢"></div>
-            <h1 class="xs-name">喜相逢</h1>
+            <div class="xs-name-box"><h1 class="xs-name">喜相逢</h1></div>
             <p class="xs-slogan">十二年 · 信誉常在</p>
         </header>
 
