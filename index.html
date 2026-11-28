@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -603,6 +603,7 @@
             white-space: nowrap;
         }
 
+        /* INTRO_CSS_START */
         /* =========================================================
            黑红开场动画
            ========================================================= */
@@ -814,6 +815,112 @@
                 animation: none !important;
             }
         }
+        /* INTRO_CSS_END */
+        /* ===== 头像 + 名字（取自简约） ===== */
+        .xs-hero {
+            position: relative;
+            z-index: 12;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 8px 0 18px;
+        }
+
+        .xs-avatar {
+            position: relative;
+            width: 96px;
+            height: 96px;
+            margin-bottom: 14px;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 2px solid rgba(255, 215, 0, .5);
+            background: #160a06;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, .45), 0 0 18px rgba(255, 90, 60, .25);
+        }
+
+        /* 大圆盘扫光：转的是圆，被方框裁成沿边框流动的光 */
+        .xs-avatar::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 230%;
+            height: 230%;
+            margin: -115% 0 0 -115%;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, rgba(255, 240, 200, 0) 0deg, rgba(255, 240, 200, 0) 235deg, rgba(255, 240, 205, .95) 315deg, #fffaf0 344deg, rgba(255, 240, 200, 0) 360deg);
+            animation: xsSpin 5s linear infinite;
+        }
+
+        .xs-avatar::after {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border-radius: 18px;
+            background: #160a06;
+        }
+
+        .xs-avatar img {
+            position: absolute;
+            inset: 8px;
+            width: calc(100% - 16px);
+            height: calc(100% - 16px);
+            border-radius: 16px;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        @keyframes xsSpin {
+            to { transform: rotate(360deg); }
+        }
+
+        .xs-name {
+            font-size: 26px;
+            line-height: 1.2;
+            font-weight: 700;
+            letter-spacing: .14em;
+            text-indent: .14em;
+            background: linear-gradient(100deg, #ffffff 0%, #fff8ec 26%, #ffe9b8 50%, #fff8ec 74%, #ffffff 100%);
+            background-size: 250% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: xsShine 7s linear infinite;
+            -webkit-text-stroke: 1px rgba(96, 8, 8, .35);
+            filter:
+                drop-shadow(0 2px 0 rgba(110, 6, 6, .55))
+                drop-shadow(0 6px 14px rgba(60, 0, 0, .6))
+                drop-shadow(0 0 18px rgba(255, 220, 160, .45));
+        }
+
+        @keyframes xsShine {
+            to { background-position: -250% 0; }
+        }
+
+        .xs-slogan {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 8px;
+            font-size: 11.5px;
+            letter-spacing: .32em;
+            text-indent: .32em;
+            color: rgba(255, 226, 170, .75);
+        }
+
+        .xs-slogan::before,
+        .xs-slogan::after {
+            content: '';
+            width: 32px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, .5));
+        }
+
+        .xs-slogan::after {
+            background: linear-gradient(90deg, rgba(255, 215, 0, .5), transparent);
+        }
     </style>
     <script>
         /* 开场期间锁滚动；系统开启「减弱动态效果」时直接不出开场 */
@@ -829,6 +936,7 @@
     </script>
 </head>
 <body>
+    <!-- INTRO_HTML_START -->
     <!-- ===== 黑红开场：喜相逢（273·293） / 专用安装 ===== -->
     <div class="intro" id="intro" aria-hidden="true">
         <span class="intro-glow"></span>
@@ -839,6 +947,7 @@
             <div class="intro-line intro-line-3"><span class="intro-glyph intro-sub">专</span><span class="intro-glyph intro-sub">用</span><span class="intro-glyph intro-sub">安</span><span class="intro-glyph intro-sub">装</span></div>
         </div>
     </div>
+    <!-- INTRO_HTML_END -->
 
     <!-- 中国风背景元素 -->
     <div class="glow-container">
@@ -898,6 +1007,13 @@
     <div class="stars-container" id="stars"></div>
 
     <div class="main">
+        <!-- 头像 + 名字 -->
+        <header class="xs-hero">
+            <div class="xs-avatar"><img src="icons/wucai.jpg" alt="喜相逢"></div>
+            <h1 class="xs-name">喜相逢</h1>
+            <p class="xs-slogan">十二年 · 信誉常在</p>
+        </header>
+
         <!-- 顶部3图轮播 -->
         <div class="top-image">
             <div class="swiper-wrap">
@@ -980,6 +1096,7 @@
         })
     </script>
 
+    <!-- INTRO_JS_START -->
     <script>
         /* 开场动画：三个字从随机方位、按不同时间落到中间 */
         (function () {
@@ -1055,5 +1172,6 @@
             }, 500);
         })();
     </script>
+    <!-- INTRO_JS_END -->
 </body>
 </html>
