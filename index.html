@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -406,6 +406,7 @@
             width: 100%;
             max-width: 400px;
             z-index: 10;
+            padding-top: calc(42px + env(safe-area-inset-top, 0px));
         }
 
         /* 轮播容器样式 */
@@ -933,6 +934,146 @@
         .xs-slogan::after {
             background: linear-gradient(90deg, rgba(255, 215, 0, .5), transparent);
         }
+
+        /* ===== 活动福利抽屉 ===== */
+        .wf-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 30;
+            display: flex;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        /* 类似 iPhone X 的刘海：贴着屏幕顶部，只有下面两角是圆的 */
+        .wf-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: calc(12px + env(safe-area-inset-top, 0px)) 26px 12px;
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: .18em;
+            text-indent: .18em;
+            color: #f2efea;
+            background: #000;
+            border: none;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, .55), inset 0 -1px 0 rgba(255, 255, 255, .08);
+            pointer-events: auto;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .wf-btn:active {
+            filter: brightness(1.25);
+        }
+
+        .wf-mask {
+            position: fixed;
+            inset: 0;
+            z-index: 990;
+            background: rgba(0, 0, 0, .55);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .3s ease, visibility .3s;
+        }
+
+        .wf-mask.on {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .wf-drawer {
+            position: fixed;
+            left: 0;
+            right: 0;
+            top: 0;
+            z-index: 991;
+            transform: translateY(-102%);
+            transition: transform .38s cubic-bezier(.3, .85, .3, 1);
+            background: linear-gradient(180deg, #2a0b06 0%, #160604 100%);
+            border-bottom: 2px solid rgba(255, 215, 0, .45);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, .6);
+            border-radius: 0 0 18px 18px;
+            will-change: transform;
+        }
+
+        .wf-drawer.on {
+            transform: translateY(0);
+        }
+
+        .wf-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px 8px;
+        }
+
+        .wf-title {
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: .18em;
+            color: #ffe9b8;
+        }
+
+        .wf-close {
+            width: 30px;
+            height: 30px;
+            display: grid;
+            place-items: center;
+            font-size: 18px;
+            line-height: 1;
+            color: #ffe9b8;
+            background: rgba(255, 255, 255, .08);
+            border: 1px solid rgba(255, 215, 0, .3);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .wf-body {
+            padding: 0;
+        }
+
+        .wf-body img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 0;
+            background: transparent;
+        }
+
+        .wf-foot {
+            padding: 0 16px 12px;
+            font-size: 11.5px;
+            letter-spacing: .1em;
+            color: rgba(255, 233, 184, .65);
+            text-align: center;
+        }
+
+        .wf-progress {
+            height: 4px;
+            margin: 0 16px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .12);
+            overflow: hidden;
+            display: none;
+        }
+
+        .wf-progress.on {
+            display: block;
+        }
+
+        .wf-progress i {
+            display: block;
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #ffe9b8, #ffb03a, #e33b2e);
+        }
+    </style>
     </style>
     <script>
         /* 开场期间锁滚动；系统开启「减弱动态效果」时直接不出开场 */
@@ -1019,6 +1160,13 @@
     <div class="stars-container" id="stars"></div>
 
     <div class="main">
+        <!-- 顶部按钮：活动福利 -->
+        <div class="wf-bar">
+            <button class="wf-btn" id="wfBtn" type="button">
+                活动福利
+            </button>
+        </div>
+
         <!-- 头像 + 名字 -->
         <header class="xs-hero">
             <div class="xs-avatar"><img src="icons/wucai.jpg" alt="喜相逢"></div>
@@ -1185,5 +1333,95 @@
         })();
     </script>
     <!-- INTRO_JS_END -->
+
+    <!-- ===== 活动福利抽屉 ===== -->
+    <div class="wf-mask" id="wfMask"></div>
+    <div class="wf-drawer" id="wfDrawer" role="dialog" aria-label="活动福利">
+        <div class="wf-head">
+            <span class="wf-title">活动福利</span>
+            <button class="wf-close" id="wfClose" type="button" aria-label="关闭">×</button>
+        </div>
+        <div class="wf-body">
+            <img id="wfImg" src="icons/fl.jpg" alt="活动福利">
+        </div>
+        <div class="wf-progress" id="wfProgress"><i id="wfBar"></i></div>
+        <div class="wf-foot" id="wfFoot">活动中，请稍候…</div>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+            var btn = document.getElementById('wfBtn');
+            var mask = document.getElementById('wfMask');
+            var drawer = document.getElementById('wfDrawer');
+            var closeBtn = document.getElementById('wfClose');
+            var progress = document.getElementById('wfProgress');
+            var bar = document.getElementById('wfBar');
+            var foot = document.getElementById('wfFoot');
+            var busy = false;
+            var timer = null;
+
+            function openDrawer(withProgress) {
+                mask.classList.add('on');
+                drawer.classList.add('on');
+                bar.style.transition = 'none';
+                bar.style.width = '0%';
+                if (withProgress) {
+                    progress.classList.add('on');
+                    foot.textContent = '正在打开下载通道…';
+                    /* 下一帧开始走进度 */
+                    requestAnimationFrame(function () {
+                        requestAnimationFrame(function () {
+                            bar.style.transition = 'width ' + withProgress + 'ms linear';
+                            bar.style.width = '100%';
+                        });
+                    });
+                } else {
+                    progress.classList.remove('on');
+                    foot.textContent = '点击任意下载按钮即可进入';
+                }
+            }
+
+            function closeDrawer() {
+                mask.classList.remove('on');
+                drawer.classList.remove('on');
+                progress.classList.remove('on');
+                bar.style.width = '0%';
+            }
+
+            btn.addEventListener('click', function () {
+                if (busy) return;
+                openDrawer(0);
+            });
+            closeBtn.addEventListener('click', function () {
+                if (busy) return;
+                closeDrawer();
+            });
+            mask.addEventListener('click', function () {
+                if (busy) return;
+                closeDrawer();
+            });
+
+            /* 点任意下载按钮：先拉抽屉 + 5 秒进度条，再跳转 */
+            document.addEventListener('click', function (e) {
+                var a = e.target.closest && e.target.closest('a.dl-card');
+                if (!a) return;
+                e.preventDefault();
+                if (busy) return;
+                busy = true;
+
+                var href = a.getAttribute('href');
+
+                openDrawer(5000);
+
+                timer = setTimeout(function () {
+                    busy = false;
+                    closeDrawer();
+                    /* 统一在本页跳转，避免被弹窗拦截 */
+                    location.href = href;
+                }, 5000);
+            });
+        })();
+    </script>
 </body>
 </html>
