@@ -1423,5 +1423,102 @@
             });
         })();
     </script>
+    <!-- ============================================================
+     喜相逢 · 24小时在线客服悬浮按钮
+     用法：整段复制，粘贴到目标页面 </body> 前
+     1) kf.html 和 kf-qr.webp 放在目标页面同目录
+     2) 想改位置只调 --xskf-top（现在 = 视口顶部下来 20%）
+     3) 想改配色只调 --xskf-c1 / --xskf-c2
+     ============================================================ -->
+<style>
+#xskf-float {
+  --xskf-top: 20vh;
+  --xskf-c1: #0a58ff;
+  --xskf-c2: #2f8cff;
+  position: fixed;
+  top: var(--xskf-top);
+  right: 16px;
+  right: max(16px, env(safe-area-inset-right));
+  z-index: 99999;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 16px 11px 13px;
+  border: 1px solid rgba(255, 255, 255, .42);
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--xskf-c1) 0%, var(--xskf-c2) 100%);
+  color: #fff;
+  font-family: "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 10px 26px rgba(10, 88, 255, .38), inset 0 1px 0 rgba(255, 255, 255, .3);
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  box-sizing: border-box;
+}
+#xskf-float:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 14px 32px rgba(10, 88, 255, .46), inset 0 1px 0 rgba(255, 255, 255, .3);
+}
+#xskf-float:active {
+  transform: translateY(0) scale(.98);
+}
+#xskf-float:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, .95);
+  outline-offset: 3px;
+}
+.xskf-ico {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+}
+.xskf-txt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  line-height: 1;
+}
+.xskf-main {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+.xskf-sub {
+  font-size: 10px;
+  font-weight: 500;
+  opacity: .88;
+  letter-spacing: .05em;
+}
+@media (max-width: 480px) {
+  #xskf-float {
+    right: 12px;
+    right: max(12px, env(safe-area-inset-right));
+    padding: 10px 13px 10px 11px;
+    gap: 7px;
+  }
+  .xskf-ico {
+    width: 20px;
+    height: 20px;
+  }
+  .xskf-main {
+    font-size: 14px;
+  }
+}
+</style>
+
+<a id="xskf-float" href="kf.html" target="_blank" rel="noopener" title="24小时在线客服" aria-label="打开24小时在线客服">
+  <svg class="xskf-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>
+  </svg>
+  <span class="xskf-txt">
+    <span class="xskf-main">在线客服</span>
+    <span class="xskf-sub">24小时</span>
+  </span>
+</a>
+
 </body>
 </html>
