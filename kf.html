@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>喜相逢 · 24小时在线客服</title>
+<style>
+    :root {
+        color-scheme: light;
+        --kf-blue: #0a58ff;
+        --kf-blue-2: #2f8cff;
+        --kf-ink: #0a2351;
+    }
+
+    * { box-sizing: border-box; }
+
+    [hidden] { display: none !important; }
+
+    html, body {
+        margin: 0;
+        width: 100%;
+        min-height: 100%;
+        background: #f3f8ff;
+    }
+
+    body {
+        position: relative;
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow: hidden;
+        color: var(--kf-ink);
+        font-family: "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background:
+            radial-gradient(800px 520px at 8% 8%, rgba(92, 170, 255, .20), transparent 64%),
+            radial-gradient(720px 520px at 94% 92%, rgba(10, 88, 255, .10), transparent 60%),
+            linear-gradient(160deg, #f8fbff 0%, #eaf4ff 100%);
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    /* ===== 中央状态区 ===== */
+    .kf-stage {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 110px 28px 150px;
+        text-align: center;
+    }
+
+    .kf-stage-inner {
+        width: min(100%, 520px);
+    }
+
+    .kf-kicker {
+        margin: 0;
+        color: #4d7bc6;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.5;
+        letter-spacing: .16em;
+    }
+
+    .kf-stage-title {
+        margin: 12px 0 10px;
+        color: var(--kf-ink);
+        font-size: clamp(26px, 4vw, 42px);
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: -.02em;
+    }
+
+    .kf-stage-desc {
+        margin: 0;
+        color: #375a8e;
+        font-size: 15px;
+        line-height: 1.75;
+    }
+
+    .kf-stage-hint {
+        margin: 12px 0 0;
+        color: #7894ba;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .kf-open-btn {
+        margin-top: 22px;
+        padding: 13px 22px;
+        border: 0;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--kf-blue), var(--kf-blue-2));
+        color: #fff;
+        font: 700 14px/1 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+        cursor: pointer;
+        box-shadow: 0 12px 28px rgba(10, 88, 255, .32);
+        transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    }
+
+    .kf-open-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.05);
+        box-shadow: 0 16px 34px rgba(10, 88, 255, .4);
+    }
+
+    .kf-open-btn:active { transform: translateY(0) scale(.98); }
+    .kf-open-btn:focus-visible { outline: 3px solid rgba(10, 88, 255, .35); outline-offset: 3px; }
+
+    /* ===== 初始全屏图1 ===== */
+    .kf-intro {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f7fbff;
+        transition: opacity .32s ease, visibility .32s ease;
+    }
+
+    .kf-mini .kf-intro {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    .kf-poster {
+        display: block;
+        width: auto;
+        height: auto;
+        max-width: 100vw;
+        max-height: calc(100vh - 56px);
+        max-height: calc(100dvh - 56px);
+        user-select: none;
+        -webkit-user-drag: none;
+    }
+
+    .kf-countdown {
+        position: fixed;
+        left: 50%;
+        bottom: max(12px, env(safe-area-inset-bottom));
+        transform: translateX(-50%);
+        z-index: 52;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: rgba(9, 37, 87, .86);
+        color: #fff;
+        font-size: 13px;
+        line-height: 1;
+        letter-spacing: .02em;
+        white-space: nowrap;
+        pointer-events: none;
+        box-shadow: 0 8px 24px rgba(9, 37, 87, .22);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+        animation: kf-fade-in .25s ease both;
+    }
+
+    .kf-countdown i {
+        display: block;
+        flex: 0 0 auto;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #5ab0ff;
+        box-shadow: 0 0 0 4px rgba(90, 176, 255, .18);
+    }
+
+    .kf-countdown b {
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+    }
+
+    @keyframes kf-fade-in {
+        from { opacity: 0; transform: translate(-50%, 6px); }
+        to   { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    /* ===== 左下角二维码缩略图 ===== */
+    .kf-thumb {
+        position: fixed;
+        left: max(14px, env(safe-area-inset-left));
+        bottom: max(14px, env(safe-area-inset-bottom));
+        z-index: 70;
+        width: clamp(84px, 10vw, 128px);
+        padding: 0;
+        border: 2px solid #fff;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 14px 34px rgba(8, 40, 90, .24), 0 2px 6px rgba(8, 40, 90, .12);
+        overflow: hidden;
+        text-align: left;
+        cursor: zoom-in;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px);
+        transition: opacity .28s ease, transform .28s ease, visibility .28s ease, box-shadow .2s ease;
+    }
+
+    .kf-mini .kf-thumb {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    .kf-thumb:hover {
+        box-shadow: 0 18px 42px rgba(8, 40, 90, .3), 0 2px 6px rgba(8, 40, 90, .12);
+    }
+
+    .kf-thumb:focus-visible {
+        outline: 3px solid rgba(10, 88, 255, .55);
+        outline-offset: 3px;
+    }
+
+    .kf-thumb img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 980 / 1280;
+        object-fit: cover;
+    }
+
+    .kf-thumb-bar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        height: 22px;
+        background: #fff;
+        color: #2a5d9f;
+        font-size: 10px;
+        font-weight: 600;
+        line-height: 1;
+        white-space: nowrap;
+    }
+
+    .kf-thumb-bar svg {
+        width: 11px;
+        height: 11px;
+        flex: 0 0 auto;
+    }
+
+    /* ===== 二维码大图 ===== */
+    .kf-lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 18px;
+        background: rgba(3, 16, 42, .88);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+        cursor: zoom-out;
+        animation: kf-fade .2s ease both;
+    }
+
+    .kf-lightbox-img {
+        display: block;
+        width: auto;
+        height: auto;
+        max-width: min(96vw, 900px);
+        max-height: calc(100vh - 100px);
+        max-height: calc(100dvh - 100px);
+        border-radius: 14px;
+        box-shadow: 0 24px 70px rgba(0, 0, 0, .45);
+        cursor: zoom-out;
+        user-select: none;
+        -webkit-user-drag: none;
+    }
+
+    .kf-lightbox-close {
+        position: fixed;
+        top: max(12px, env(safe-area-inset-top));
+        right: max(12px, env(safe-area-inset-right));
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, .35);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .12);
+        color: #fff;
+        font-size: 24px;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    .kf-lightbox-close:hover { background: rgba(255, 255, 255, .24); }
+    .kf-lightbox-close:focus-visible { outline: 3px solid rgba(255, 255, 255, .9); outline-offset: 3px; }
+
+    .kf-lightbox-tip {
+        margin: 0;
+        color: rgba(255, 255, 255, .72);
+        font-size: 12px;
+        line-height: 1.5;
+        text-align: center;
+    }
+
+    /* ===== 页面内 UU.iM 小窗 ===== */
+    .kf-float {
+        position: fixed;
+        top: max(16px, env(safe-area-inset-top));
+        right: max(16px, env(safe-area-inset-right));
+        z-index: 60;
+        width: min(380px, calc(100vw - 32px));
+        height: min(620px, calc(100vh - 32px));
+        height: min(620px, calc(100dvh - 32px));
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, .8);
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 24px 64px rgba(5, 30, 80, .28), 0 2px 8px rgba(5, 30, 80, .12);
+        animation: kf-float-in .28s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    .kf-float.is-expanded {
+        top: max(8px, env(safe-area-inset-top));
+        right: max(8px, env(safe-area-inset-right));
+        bottom: max(8px, env(safe-area-inset-bottom));
+        left: max(8px, env(safe-area-inset-left));
+        width: auto;
+        height: auto;
+        border-radius: 14px;
+    }
+
+    @keyframes kf-float-in {
+        from { opacity: 0; transform: translateY(-8px) scale(.98); }
+        to   { opacity: 1; transform: none; }
+    }
+
+    .kf-float-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex: 0 0 auto;
+        height: 44px;
+        padding: 0 10px 0 14px;
+        background: linear-gradient(135deg, var(--kf-blue) 0%, var(--kf-blue-2) 100%);
+        color: #fff;
+        line-height: 1;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    .kf-float-dot {
+        flex: 0 0 auto;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #7dffb2;
+        box-shadow: 0 0 0 3px rgba(125, 255, 178, .2);
+    }
+
+    .kf-float-name {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: .04em;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    .kf-float-actions {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex: 0 0 auto;
+    }
+
+    .kf-float-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 30px;
+        padding: 0 10px;
+        border: 1px solid rgba(255, 255, 255, .36);
+        border-radius: 9px;
+        background: rgba(255, 255, 255, .14);
+        color: #fff;
+        font: 600 12px/1 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+        text-decoration: none;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background .18s ease, transform .18s ease;
+    }
+
+    .kf-float-btn:hover { background: rgba(255, 255, 255, .26); }
+    .kf-float-btn:active { transform: scale(.96); }
+    .kf-float-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    .kf-float-btn[disabled] { opacity: .55; cursor: default; }
+
+    .kf-float-btn--icon {
+        width: 30px;
+        padding: 0;
+        font-size: 17px;
+    }
+
+    .kf-float-body {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+        background: #eef6ff;
+    }
+
+    .kf-float-loading {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: #f4f9ff;
+        color: #3c6fb8;
+        font-size: 13px;
+        line-height: 1;
+        pointer-events: none;
+        transition: opacity .22s ease, visibility .22s ease;
+    }
+
+    .kf-float-loading::before {
+        content: "";
+        width: 16px;
+        height: 16px;
+        border: 2px solid rgba(60, 111, 184, .25);
+        border-top-color: var(--kf-blue-2);
+        border-radius: 50%;
+        animation: kf-spin .8s linear infinite;
+    }
+
+    .kf-float.is-loaded .kf-float-loading {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    .kf-frame {
+        position: relative;
+        z-index: 2;
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: #fff;
+    }
+
+    @keyframes kf-spin { to { transform: rotate(360deg); } }
+    @keyframes kf-fade { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ===== 无法启用脚本时的兜底 ===== */
+    .kf-noscript {
+        position: fixed;
+        left: 50%;
+        top: 14px;
+        z-index: 95;
+        margin: 0;
+        padding: 9px 14px;
+        transform: translateX(-50%);
+        border-radius: 999px;
+        background: #fff;
+        color: var(--kf-ink);
+        font-size: 12px;
+        line-height: 1.4;
+        text-align: center;
+        box-shadow: 0 8px 24px rgba(8, 40, 90, .18);
+    }
+
+    .kf-noscript a { color: var(--kf-blue); font-weight: 700; }
+
+    @media (max-width: 480px) {
+        .kf-poster { max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); }
+        .kf-countdown { bottom: max(10px, env(safe-area-inset-bottom)); padding: 7px 12px; font-size: 12px; }
+
+        .kf-stage { padding: 90px 18px 150px; }
+        .kf-stage-title { font-size: 24px; }
+        .kf-stage-desc { font-size: 14px; }
+        .kf-stage-inner { transition: opacity .2s ease, visibility .2s ease; }
+        .kf-float-open .kf-stage-inner { opacity: 0; visibility: hidden; }
+
+        .kf-thumb {
+            left: max(10px, env(safe-area-inset-left));
+            bottom: max(10px, env(safe-area-inset-bottom));
+            width: clamp(76px, 20vw, 92px);
+            border-radius: 12px;
+        }
+
+        .kf-thumb-bar { height: 20px; gap: 3px; font-size: 9px; }
+
+        .kf-float {
+            top: max(12px, env(safe-area-inset-top));
+            right: max(12px, env(safe-area-inset-right));
+            width: min(310px, calc(100vw - 24px));
+            height: min(520px, calc(100vh - 170px));
+            height: min(520px, calc(100dvh - 170px));
+            border-radius: 14px;
+        }
+
+        .kf-float.is-expanded {
+            top: max(6px, env(safe-area-inset-top));
+            right: max(6px, env(safe-area-inset-right));
+            bottom: max(6px, env(safe-area-inset-bottom));
+            left: max(6px, env(safe-area-inset-left));
+            width: auto;
+            height: auto;
+        }
+
+        .kf-float-bar { height: 42px; padding: 0 8px 0 11px; gap: 6px; }
+        .kf-float-name { font-size: 13px; }
+        .kf-float-btn { height: 28px; padding: 0 8px; font-size: 11px; }
+        .kf-float-btn--icon { width: 28px; font-size: 16px; }
+
+        .kf-lightbox-img {
+            max-height: calc(100vh - 88px);
+            max-height: calc(100dvh - 88px);
+            border-radius: 10px;
+        }
+        .kf-lightbox-tip { font-size: 11px; }
+    }
+
+    @media (max-width: 360px) {
+        .kf-float {
+            width: min(286px, calc(100vw - 20px));
+            height: min(480px, calc(100dvh - 160px));
+        }
+        .kf-float-btn { padding: 0 6px; font-size: 10px; }
+        .kf-float-btn--icon { width: 26px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: .01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: .01ms !important;
+        }
+    }
+</style>
+</head>
+<body>
+
+    <!-- 中央状态区 -->
+    <main class="kf-stage">
+        <div class="kf-stage-inner">
+            <p class="kf-kicker">喜相逢 · 24小时在线客服</p>
+            <h1 class="kf-stage-title" id="kfStageTitle">UU.iM</h1>
+            <p class="kf-stage-desc" id="kfStatus">正在准备 UU.iM 小窗…</p>
+            <p class="kf-stage-hint" id="kfStageHint">左下角二维码可点击放大；小窗右上角可切换系统画中画。</p>
+            <button class="kf-open-btn" id="kfReopen" type="button" hidden>重新打开 UU.iM 小窗</button>
+        </div>
+    </main>
+
+    <!-- 初始全屏图1 -->
+    <div class="kf-intro" id="kfIntro">
+        <img class="kf-poster" id="kfPoster" src="kf-qr.webp" alt="喜相逢 24小时在线客服二维码" width="980" height="1280" fetchpriority="high">
+        <div class="kf-countdown" id="kfCountdown" role="status" aria-live="polite">
+            <i aria-hidden="true"></i>
+            <span><b id="kfSeconds">3</b> 秒后打开 UU.iM 小窗</span>
+        </div>
+    </div>
+
+    <!-- 左下角二维码缩略图 -->
+    <button class="kf-thumb" id="kfThumb" type="button" aria-label="放大客服二维码" aria-expanded="false" aria-controls="kfLightbox">
+        <img src="kf-qr.webp" alt="" width="980" height="1280">
+        <span class="kf-thumb-bar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-3.2-3.2M11 8v6M8 11h6"></path>
+            </svg>
+            <span>点击放大</span>
+        </span>
+    </button>
+
+    <!-- 页面内 UU.iM 小窗 -->
+    <section class="kf-float" id="kfFloat" hidden aria-label="UU.iM 小窗">
+        <div class="kf-float-bar">
+            <span class="kf-float-dot" aria-hidden="true"></span>
+            <span class="kf-float-name">UU.iM</span>
+            <div class="kf-float-actions">
+                <button class="kf-float-btn" id="kfPipBtn" type="button" title="打开系统画中画" hidden>画中画</button>
+                <button class="kf-float-btn" id="kfExpandBtn" type="button" title="放大" aria-label="放大">放大</button>
+                <a class="kf-float-btn kf-float-btn--icon" href="https://uu.im/" target="_blank" rel="noopener" title="在新标签打开" aria-label="在新标签打开 UU.iM">↗</a>
+                <button class="kf-float-btn kf-float-btn--icon" id="kfCloseBtn" type="button" title="关闭" aria-label="关闭 UU.iM 小窗">×</button>
+            </div>
+        </div>
+        <div class="kf-float-body">
+            <div class="kf-float-loading" id="kfFloatLoading">正在加载 UU.iM…</div>
+            <iframe class="kf-frame" id="kfFrame" title="UU.iM" allow="fullscreen; autoplay; clipboard-read; clipboard-write"></iframe>
+        </div>
+    </section>
+
+    <!-- 二维码大图 -->
+    <div class="kf-lightbox" id="kfLightbox" role="dialog" aria-modal="true" aria-label="客服二维码大图" hidden>
+        <button class="kf-lightbox-close" id="kfLightboxClose" type="button" aria-label="关闭大图">×</button>
+        <img class="kf-lightbox-img" src="kf-qr.webp" alt="喜相逢 24小时在线客服二维码" width="980" height="1280">
+        <p class="kf-lightbox-tip">点击任意处或按 Esc 关闭</p>
+    </div>
+
+    <noscript>
+        <p class="kf-noscript">当前浏览器未启用 JavaScript，<a href="https://uu.im/" target="_blank" rel="noopener">点击这里打开 UU.iM</a></p>
+    </noscript>
+
+    <script>
+    (function () {
+        'use strict';
+
+        /* ====== 配置 ====== */
+        var TARGET_URL = 'https://uu.im/';
+        var DELAY_MS = 3000;   /* 图1 显示后等待 3 秒打开小窗 */
+        var HINT_DEFAULT = '左下角二维码可点击放大；小窗右上角可切换系统画中画。';
+        var HINT_NO_PIP = '左下角二维码可点击放大；小窗右上角可打开新标签。';
+
+        var body = document.body;
+        var poster = document.getElementById('kfPoster');
+        var secondsEl = document.getElementById('kfSeconds');
+        var stageTitle = document.getElementById('kfStageTitle');
+        var stageHint = document.getElementById('kfStageHint');
+        var statusEl = document.getElementById('kfStatus');
+        var thumb = document.getElementById('kfThumb');
+        var lightbox = document.getElementById('kfLightbox');
+        var lightboxClose = document.getElementById('kfLightboxClose');
+        var floatEl = document.getElementById('kfFloat');
+        var frame = document.getElementById('kfFrame');
+        var pipBtn = document.getElementById('kfPipBtn');
+        var expandBtn = document.getElementById('kfExpandBtn');
+        var closeBtn = document.getElementById('kfCloseBtn');
+        var reopenBtn = document.getElementById('kfReopen');
+
+        var autoStarted = false;
+        var miniMode = false;
+        var frameRequested = false;
+        var pipWindow = null;
+        var pipRequesting = false;
+
+        var pipSupported = !!(window.top === window && window.isSecureContext && window.documentPictureInPicture);
+
+        pipBtn.hidden = !pipSupported;
+        stageHint.textContent = pipSupported ? HINT_DEFAULT : HINT_NO_PIP;
+
+        function setStatus(title, text) {
+            stageTitle.textContent = title;
+            statusEl.textContent = text;
+        }
+
+        function loadFrame() {
+            if (frameRequested) return;
+            frameRequested = true;
+            frame.addEventListener('load', function () {
+                floatEl.classList.add('is-loaded');
+            }, { once: true });
+            frame.src = TARGET_URL;
+        }
+
+        function openFloat() {
+            if (pipWindow) return;
+            floatEl.hidden = false;
+            body.classList.add('kf-float-open');
+            reopenBtn.hidden = true;
+            stageHint.textContent = pipSupported ? HINT_DEFAULT : HINT_NO_PIP;
+            setStatus('UU.iM 小窗已打开', '可直接在小窗中操作 UU.iM。');
+            loadFrame();
+        }
+
+        function enterMini() {
+            if (miniMode) return;
+            miniMode = true;
+            body.classList.add('kf-mini');
+            openFloat();
+        }
+
+        function startAutoOpen() {
+            if (autoStarted) return;
+            autoStarted = true;
+
+            var left = Math.ceil(DELAY_MS / 1000);
+            secondsEl.textContent = String(left);
+
+            var tick = window.setInterval(function () {
+                left -= 1;
+                if (left > 0) secondsEl.textContent = String(left);
+            }, 1000);
+
+            window.setTimeout(function () {
+                window.clearInterval(tick);
+                secondsEl.textContent = '0';
+                enterMini();
+            }, DELAY_MS);
+        }
+
+        /* 图片正常显示后开始计时；异常时也继续，避免卡在封面 */
+        if (poster.complete) {
+            startAutoOpen();
+        } else {
+            poster.addEventListener('load', startAutoOpen, { once: true });
+            poster.addEventListener('error', startAutoOpen, { once: true });
+            window.setTimeout(startAutoOpen, 1500);
+        }
+
+        /* ===== 左下角缩略图 -> 放大 ===== */
+        function openLightbox() {
+            if (!lightbox.hidden) return;
+            lightbox.hidden = false;
+            thumb.setAttribute('aria-expanded', 'true');
+            lightboxClose.focus({ preventScroll: true });
+        }
+
+        function closeLightbox() {
+            if (lightbox.hidden) return;
+            lightbox.hidden = true;
+            thumb.setAttribute('aria-expanded', 'false');
+            thumb.focus({ preventScroll: true });
+        }
+
+        thumb.addEventListener('click', openLightbox);
+        lightbox.addEventListener('click', closeLightbox);
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && !lightbox.hidden) {
+                closeLightbox();
+            }
+        });
+
+        /* ===== 页面内小窗控制 ===== */
+        function setExpanded(expanded) {
+            floatEl.classList.toggle('is-expanded', expanded);
+            expandBtn.textContent = expanded ? '还原' : '放大';
+            expandBtn.title = expanded ? '还原小窗' : '放大';
+            expandBtn.setAttribute('aria-label', expanded ? '还原小窗' : '放大');
+        }
+
+        expandBtn.addEventListener('click', function () {
+            setExpanded(!floatEl.classList.contains('is-expanded'));
+        });
+
+        closeBtn.addEventListener('click', function () {
+            floatEl.hidden = true;
+            body.classList.remove('kf-float-open');
+            setExpanded(false);
+            reopenBtn.hidden = false;
+            stageHint.textContent = '点击下方按钮重新打开小窗。';
+            setStatus('UU.iM 小窗已关闭', '左下角二维码仍可点击放大。');
+            reopenBtn.focus({ preventScroll: true });
+        });
+
+        reopenBtn.addEventListener('click', openFloat);
+
+        /* ===== 系统画中画（Chrome / Edge 等桌面浏览器） ===== */
+        function buildPipWindow(pipWin) {
+            var doc = pipWin.document;
+
+            doc.title = 'UU.iM · 画中画';
+            doc.documentElement.lang = 'zh-CN';
+            doc.documentElement.style.height = '100%';
+            doc.body.style.cssText = 'margin:0;height:100%;display:flex;flex-direction:column;overflow:hidden;background:#fff;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;';
+
+            var bar = doc.createElement('div');
+            bar.style.cssText = 'display:flex;align-items:center;gap:8px;flex:0 0 auto;height:38px;padding:0 8px 0 12px;background:linear-gradient(135deg,#0a58ff 0%,#2f8cff 100%);color:#fff;font-size:13px;line-height:1;';
+
+            var dot = doc.createElement('span');
+            dot.style.cssText = 'flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:#7dffb2;box-shadow:0 0 0 3px rgba(125,255,178,.2);';
+
+            var title = doc.createElement('span');
+            title.textContent = 'UU.iM';
+            title.style.cssText = 'flex:1;min-width:0;font-weight:700;letter-spacing:.04em;';
+
+            var back = doc.createElement('button');
+            back.type = 'button';
+            back.textContent = '返回小窗';
+            back.style.cssText = 'height:28px;padding:0 10px;border:1px solid rgba(255,255,255,.36);border-radius:8px;background:rgba(255,255,255,.14);color:#fff;font:600 12px/1 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;cursor:pointer;white-space:nowrap;';
+            back.addEventListener('click', function () { pipWin.close(); });
+
+            bar.appendChild(dot);
+            bar.appendChild(title);
+            bar.appendChild(back);
+
+            var pipFrame = doc.createElement('iframe');
+            pipFrame.src = TARGET_URL;
+            pipFrame.title = 'UU.iM';
+            pipFrame.setAttribute('allow', 'fullscreen; autoplay; clipboard-read; clipboard-write');
+            pipFrame.style.cssText = 'display:block;flex:1;width:100%;min-height:0;border:0;background:#fff;';
+
+            doc.body.appendChild(bar);
+            doc.body.appendChild(pipFrame);
+        }
+
+        function openPip() {
+            if (!pipSupported || pipRequesting) return;
+
+            pipRequesting = true;
+            pipBtn.disabled = true;
+
+            window.documentPictureInPicture.requestWindow({ width: 480, height: 720 })
+                .then(function (pipWin) {
+                    try {
+                        buildPipWindow(pipWin);
+                    } catch (err) {
+                        pipRequesting = false;
+                        pipBtn.disabled = false;
+                        try { pipWin.close(); } catch (closeErr) {}
+                        setStatus('UU.iM 小窗已打开', '系统画中画打开失败，继续使用页面小窗。');
+                        return;
+                    }
+
+                    pipWindow = pipWin;
+
+                    pipWin.addEventListener('pagehide', function () {
+                        pipWindow = null;
+                        if (!miniMode) return;
+                        openFloat();
+                        setStatus('UU.iM 小窗已打开', '系统画中画已关闭，已回到页面小窗。');
+                    });
+
+                    floatEl.hidden = true;
+                    body.classList.remove('kf-float-open');
+                    reopenBtn.hidden = true;
+                    stageHint.textContent = '关闭画中画后，会自动回到页面小窗。';
+                    setStatus('UU.iM 已在画中画中打开', '系统画中画窗口可自由移动，并保持置顶。');
+
+                    pipRequesting = false;
+                    pipBtn.disabled = false;
+                })
+                .catch(function () {
+                    pipRequesting = false;
+                    pipBtn.disabled = false;
+                    setStatus('UU.iM 小窗已打开', '系统画中画打开失败，继续使用页面小窗。');
+                });
+        }
+
+        pipBtn.addEventListener('click', openPip);
+    })();
+    </script>
+
+</body>
+</html>
